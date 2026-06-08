@@ -1,0 +1,65 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>校易通 CampusSwap · 消息</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body data-page="chat">
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="./index.html">
+          <span class="logo" aria-hidden="true"></span>
+          <span>校易通 CampusSwap</span>
+        </a>
+        <div class="nav-links">
+          <a class="chip" data-nav="index" href="./index.html">首页</a>
+          <a class="chip" href="./list.html">列表</a>
+          <a class="chip" data-nav="publish" href="./publish.html">发布</a>
+          <a class="chip active" data-nav="chat" href="./chat.html">消息</a>
+          <a class="chip" data-nav="me" href="./me.html">我的</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="chat-app">
+        <!-- conversation list view -->
+        <div id="chatList">
+          <h1 class="title" style="margin-top: 8px;">我的消息</h1>
+          <p class="subtitle">与买家和卖家沟通交易细节</p>
+          <div id="chatListItems" style="margin-top: 12px;"></div>
+          <div id="chatEmpty" class="panel" style="display:none;">
+            <div class="panel-body" style="text-align:center;padding:36px;">
+              <div style="font-size:48px;margin-bottom:12px;">💬</div>
+              <div style="font-weight:700;margin-bottom:6px;">暂无消息</div>
+              <div class="subtitle">在商品详情页点击"聊一聊"即可开始对话</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- single conversation view -->
+        <div id="chatView" style="display:none;">
+          <div class="chat-header">
+            <button class="btn ghost" id="chatBack" style="padding:6px 10px;">← 返回</button>
+            <div style="flex:1;text-align:center;">
+              <div class="chat-header-name" id="chatPeerName">—</div>
+              <div class="chat-header-product" id="chatProductTitle">—</div>
+            </div>
+            <a class="btn ghost" id="chatToProduct" href="#" style="padding:6px 10px;font-size:13px;">看商品</a>
+          </div>
+          <div class="chat-messages" id="chatMessages">
+          </div>
+          <div class="chat-input-bar">
+            <input id="chatInput" type="text" placeholder="输入消息…" maxlength="500" />
+            <button class="btn" id="chatSend">发送</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./js/app.js"></script>
+  </body>
+</html>

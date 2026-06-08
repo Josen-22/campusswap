@@ -1,0 +1,66 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>校易通 CampusSwap · 列表</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body data-page="list">
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="./index.html">
+          <span class="logo" aria-hidden="true"></span>
+          <span>校易通 CampusSwap</span>
+        </a>
+        <div class="nav-links">
+          <a class="chip" data-nav="index" href="./index.html">首页</a>
+          <a class="chip active" data-nav="list" href="./list.html">列表</a>
+          <a class="chip" data-nav="publish" href="./publish.html">发布</a>
+          <a class="chip" data-nav="chat" href="./chat.html">消息</a>
+          <a class="chip" data-nav="me" href="./me.html">我的</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <h1 class="title" style="margin-top: 8px;">商品列表</h1>
+      <p class="subtitle">支持按品类、校区、成色与商品状态筛选；默认优先展示同校与认证卖家商品。</p>
+
+      <div class="panel" style="margin-top: 12px;">
+        <div class="panel-body">
+          <div class="list-filters">
+            <input id="q" type="text" placeholder="关键词（教材/数码/小电器…）" />
+            <select id="category"></select>
+            <select id="campus"></select>
+            <select id="condition"></select>
+            <select id="statusFilter">
+              <option value="">全部状态</option>
+              <option value="available">在售</option>
+              <option value="reserved">已预订</option>
+              <option value="sold">已售出</option>
+            </select>
+          </div>
+          <div class="row" style="margin-top: 10px; justify-content: space-between;">
+            <div class="row">
+              <span class="subtitle">排序</span>
+              <select id="sort" style="max-width: 230px;">
+                <option value="smart">智能（同校优先）</option>
+                <option value="new">最新</option>
+                <option value="price_asc">价格从低到高</option>
+                <option value="price_desc">价格从高到低</option>
+                <option value="want_desc">最多想要</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">结果</h2>
+      <div id="list" class="grid"></div>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./js/app.js"></script>
+  </body>
+</html>

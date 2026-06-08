@@ -1,0 +1,111 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>校易通 CampusSwap · 发布</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body data-page="publish">
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="./index.html">
+          <span class="logo" aria-hidden="true"></span>
+          <span>校易通 CampusSwap</span>
+        </a>
+        <div class="nav-links">
+          <a class="chip" data-nav="index" href="./index.html">首页</a>
+          <a class="chip" href="./list.html">列表</a>
+          <a class="chip active" data-nav="publish" href="./publish.html">发布</a>
+          <a class="chip" data-nav="chat" href="./chat.html">消息</a>
+          <a class="chip" data-nav="me" href="./me.html">我的</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <h1 class="title" style="margin-top: 8px;">发布商品（演示版）</h1>
+      <p class="subtitle">只需填写核心字段，商品图片为必填项（建议多角度拍摄）。</p>
+
+      <div class="panel" style="margin-top: 12px;">
+        <div class="panel-body">
+          <form id="publishForm">
+            <div class="row">
+              <div style="flex: 1;">
+                <div class="subtitle" style="margin-bottom: 6px;">标题</div>
+                <input id="title" type="text" placeholder="例如：高等数学（上）九成新" />
+              </div>
+              <div style="width: 180px;">
+                <div class="subtitle" style="margin-bottom: 6px;">价格（元）</div>
+                <input id="price" type="number" min="1" step="1" placeholder="例如：25" />
+              </div>
+            </div>
+
+            <div class="row" style="margin-top: 12px;">
+              <div style="flex: 1;">
+                <div class="subtitle" style="margin-bottom: 6px;">品类</div>
+                <select id="category"></select>
+              </div>
+              <div style="flex: 1;">
+                <div class="subtitle" style="margin-bottom: 6px;">成色</div>
+                <select id="condition"></select>
+              </div>
+              <div style="flex: 1;">
+                <div class="subtitle" style="margin-bottom: 6px;">校区</div>
+                <select id="campus"></select>
+              </div>
+            </div>
+
+            <div class="row" style="margin-top: 12px;">
+              <div style="flex: 1;">
+                <div class="subtitle" style="margin-bottom: 6px;">交付方式</div>
+                <select id="pickupOnly">
+                  <option value="yes">自提/当面（推荐）</option>
+                  <option value="no">自提/邮寄</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="margin-top: 12px;">
+              <div class="subtitle" style="margin-bottom: 6px;">商品描述</div>
+              <textarea id="description" class="form-textarea" placeholder="详细描述商品的使用情况、购买时间、配件是否齐全、有无瑕疵等…&#10;&#10;例如：去年9月购入，实际使用不到一学期，屏幕无划痕，电池健康度92%，原装充电器和包装盒都在。" maxlength="800"></textarea>
+              <div class="footer-note" style="margin-top:4px;">选填。详细的描述能让买家更放心，提高成交率。最多800字。</div>
+            </div>
+
+            <section class="publish-media" aria-labelledby="mediaTitle">
+              <div class="publish-media-head">
+                <div>
+                  <h2 id="mediaTitle" class="title publish-media-title">商品图片 <span style="color:var(--danger);font-size:14px;">*必填</span></h2>
+                  <p class="subtitle">请上传<strong>至少1张</strong>实物照片，最多9张。建议多角度拍摄（正面、侧面、底部等），图片将自动压缩处理。</p>
+                </div>
+                <div class="publish-media-badge on" id="mediaCountBadge">已上传 0/9 张</div>
+              </div>
+
+              <input id="imageInput" type="file" accept="image/*" multiple hidden />
+
+              <div class="upload-grid-3col" id="uploadGrid">
+                <!-- slots rendered by JS -->
+              </div>
+
+              <div class="row media-actions" style="margin-top:8px;">
+                <button class="btn" type="button" id="uploadBtn">选择图片上传</button>
+                <button class="btn ghost danger" type="button" id="clearUploadBtn" disabled>清空全部</button>
+              </div>
+              <div class="footer-note" id="uploadHint">提示：支持多选文件，也可多次点击上传逐张添加。每张图片自动压缩至合适大小。</div>
+            </section>
+
+            <div class="row" style="margin-top: 14px; justify-content: flex-end;">
+              <a class="btn ghost" href="./list.html">返回列表</a>
+              <button class="btn" type="submit" id="submitBtn">发布并查看详情</button>
+            </div>
+          </form>
+
+          <div class="footer-note">课堂展示重点：标准化发布字段（信息流）、担保下单（资金流）、自提验货（交付/物流）。</div>
+        </div>
+      </div>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+﻿{
+    "name":  "campusswap",
+    "private":  true,
+    "version":  "0.1.0",
+    "main":  "server.js",
+    "scripts":  {
+                    "dev":  "node server.js",
+                    "start":  "node server.js"
+                },
+    "dependencies":  {
+                         "express":  "^4.19.2"
+                     }
+}

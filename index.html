@@ -1,0 +1,86 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>校易通 CampusSwap · 首页</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body data-page="index">
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="./index.html">
+          <span class="logo" aria-hidden="true"></span>
+          <span>校易通 CampusSwap</span>
+        </a>
+        <div class="nav-links">
+          <a class="chip active" data-nav="index" href="./index.html">首页</a>
+          <a class="chip" href="./list.html">列表</a>
+          <a class="chip" data-nav="publish" href="./publish.html">发布</a>
+          <a class="chip" data-nav="chat" href="./chat.html">消息</a>
+          <a class="chip" data-nav="me" href="./me.html">我的</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero-simple" style="margin-top: 12px;">
+        <div class="panel">
+          <div class="panel-body">
+            <h1 class="title">同校认证 · 担保支付 · 自提验货</h1>
+            <p class="subtitle">课堂展示版：用可点击的闭环流程演示校园二手 C2C 平台如何降低信息不对称、提升匹配效率、保障交易安全。</p>
+            <div class="search-row">
+              <input id="search" type="text" placeholder="搜索：教材 / 数码 / 小电器…" />
+              <button class="btn" id="goSearch">搜索</button>
+            </div>
+            <div class="row" style="margin-top: 12px;">
+              <span class="tag ok">担保支付</span>
+              <span class="tag">自提验货</span>
+              <span class="tag">信用评价</span>
+              <span class="tag warn">议价出价</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="categoryGrid" class="category-grid"></div>
+
+      <div class="panel" style="margin-bottom: 4px;">
+        <div class="panel-body">
+          <div style="font-weight: 800; font-size: 14px; margin-bottom: 6px;">演示脚本（2分钟）</div>
+          <div class="footer-note" style="margin-top: 0;">
+            1）首页 → 分类浏览 / 猜你喜欢 / 最新发布<br />
+            2）详情页 → AI参考价 · 卖家信用 · N人想要 → 点击"想要"<br />
+            3）点击"我要出价"发起议价 → 输入期望价格<br />
+            4）（切换卖家视角）我的 → 我收到的出价 → 接受出价<br />
+            5）订单生成 → 商品"已预订" → 付款→自提→验货→完成<br />
+            6）双方互评 → 信用分更新 → 商品变为"已售出"
+          </div>
+          <div style="margin-top: 8px;">
+            <a class="btn" href="./list.html">进入商品列表</a>
+            <a class="btn ghost" href="./publish.html" style="margin-left: 8px;">发布一个商品</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header"><h2>为你推荐</h2><a class="more" href="list.html">查看更多 ›</a></div>
+      <div id="recommended" class="grid"></div>
+
+      <div class="section-header"><h2>猜你喜欢</h2></div>
+      <div id="guessLike" class="grid"></div>
+
+      <div class="section-header"><h2>最新发布</h2><a class="more" href="list.html?sort=new">查看更多 ›</a></div>
+      <div id="latest" class="grid"></div>
+
+      <div class="section-header"><h2>热门想要</h2></div>
+      <div id="hotWants" class="grid"></div>
+
+      <div class="footer-note">
+        课程映射：C2C 平台（撮合+规则）· O2O 履约（自提验货）· 三流协同（信息流/资金流/交付）· 议价机制（市场定价）· 互评体系（信用建设）· 数据驱动（推荐/风控）。
+      </div>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./js/app.js"></script>
+  </body>
+</html>
